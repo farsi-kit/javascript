@@ -1,0 +1,58 @@
+{
+  "name": "farsi-kit",
+  "version": "0.1.0",
+  "description": "Typed utilities for Persian text, digits, numbers and dates, and for Iranian phone, banking, identity and vehicle data.",
+  "keywords": [
+    "persian",
+    "farsi",
+    "iran",
+    "jalali",
+    "persian-digits",
+    "number-to-words",
+    "words-to-number",
+    "half-space",
+    "slugify",
+    "national-id",
+    "sheba",
+    "iban",
+    "bank-card",
+    "iranian-phone-number",
+    "license-plate",
+    "typescript"
+  ],
+  "homepage": "https://farsi-kit-docs.vercel.app",
+  "bugs": {
+    "url": "https://github.com/farsi-kit/javascript/issues"
+  },
+  "license": "MIT",
+  "author": "Matin Sekhavat",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc --noEmit",
+    "prepack": "pnpm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "7.1.2"
+  },
+  "packageManager": "pnpm@11.18.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/farsi-kit/javascript.git"
+  }
+}
