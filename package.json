@@ -43,11 +43,15 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "check": "tsc --noEmit",
+    "check": "biome check . && tsc --noEmit",
+    "format": "biome check --write .",
+    "hooks": "lefthook install",
     "prepack": "pnpm run build"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.12",
     "@types/node": "^24.0.0",
+    "lefthook": "2.3.3",
     "typescript": "7.1.2"
   },
   "packageManager": "pnpm@11.18.0",
