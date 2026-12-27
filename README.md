@@ -1,0 +1,139 @@
+# Farsi Kit
+
+Format numbers for Persian readers, spell amounts in Persian, and convert digits typed on different keyboards. Farsi Kit ships as ES modules with TypeScript declarations.
+
+## Install
+
+```sh
+npm install farsi-kit
+```
+
+With pnpm, use `pnpm add farsi-kit`.
+
+## Quick start
+
+A checkout form might receive a price with both Persian and Arabic-Indic digits. Normalize the digits before grouping them or spelling out the amount.
+
+```ts
+import { addCommas, autoConvertDigitsToEN, digitsEnToFa, numberToWords } from 'farsi-kit';
+
+const amount = autoConvertDigitsToEN('۱۲٥۰۰'); // '12500'
+const display = digitsEnToFa(addCommas(amount)); // '۱۲,۵۰۰'
+const words = numberToWords(amount); // 'دوازده هزار و پانصد'
+```
+
+All 16 functions are available as named imports from `farsi-kit`. The two subpaths expose the same functions by category.
+
+| Import path | Use it for |
+| --- | --- |
+| [`farsi-kit/digits`](#digits) | Seven converters for Persian, Arabic-Indic and Latin digits |
+| [`farsi-kit/numbers`](#numbers) | Nine utilities for separators, number words, ordinals and currency |
+
+## Digits
+
+A directional converter changes only the digits of its source alphabet. For example, `digitsFaToEn` leaves the Arabic-Indic digit `٥` intact. Use `autoConvertDigitsToEN` when a field may contain both Persian and Arabic-Indic digits.
+
+| Function | Input | Output | What changes |
+| --- | --- | --- | --- |
+| `digitsEnToFa` | `'004-56'` | `'۰۰۴-۵۶'` | Latin to Persian |
+| `digitsEnToAr` | `456` | `'٤٥٦'` | Latin to Arabic-Indic |
+| `digitsFaToEn` | `'۴٥6'` | `'4٥6'` | Persian to Latin |
+| `digitsFaToAr` | `'۴۵۶'` | `'٤٥٦'` | Persian to Arabic-Indic |
+| `digitsArToEn` | `'٤٥٦'` | `'456'` | Arabic-Indic to Latin |
+| `digitsArToFa` | `'٤٥٦'` | `'۴۵۶'` | Arabic-Indic to Persian |
+| `autoConvertDigitsToEN` | `'۴٥6'` | `'456'` | Both digit sets to Latin |
+
+Pass a string to keep leading zeros in codes and identifiers. The two `digitsEn` functions also accept numbers. The other five take strings.
+
+```ts
+import { autoConvertDigitsToEN, digitsEnToFa } from 'farsi-kit/digits';
+import type { DigitsConverter } from 'farsi-kit/digits';
+
+const displayCode: DigitsConverter = (value) => digitsEnToFa(autoConvertDigitsToEN(value));
+
+displayCode('ID-۰٤5'); // 'ID-۰۴۵'
+```
+
+For untyped form data, check that the value is a string first. The six directional converters throw a `TypeError` on `null` or `undefined`. The automatic converter passes falsy values through unchanged, including numeric zero.
+
+## Numbers
+
+### Format and parse separators
+
+```ts
+import { addCommas, removeCommas } from 'farsi-kit/numbers';
+
+addCommas('-12345.60'); // '-12,345.60'
+removeCommas('-12,345.60'); // -12345.6
+addCommas('invalid'); // ''
+```
+
+`addCommas` returns text and preserves trailing decimal zeros in string input. `removeCommas` strips ASCII commas and converts the result to a JavaScript number. Invalid numeric text can produce `NaN`.
+
+### Spell integers and ordinals
+
+```ts
+import { addOrdinalSuffix, numberToWords, removeOrdinalSuffix } from 'farsi-kit/numbers';
+import type { NumberToWordsOptions } from 'farsi-kit/numbers';
+
+const options: NumberToWordsOptions = { ordinal: true };
+
+numberToWords('1,003', options); // 'یک هزار و سوم'
+addOrdinalSuffix('بیست و سه'); // 'بیست و سوم'
+removeOrdinalSuffix('بیست و سوم'); // 'بیست و سه'
+numberToWords(''); // 'صفر'
+numberToWords('1.5') instanceof TypeError; // true
+```
+
+`numberToWords` accepts safe integers and numeric strings. It **returns a TypeError object** for a fraction or an out-of-range value. Check `typeof result === 'string'` before displaying it. Check blank fields separately if an empty string should stay blank.
+
+### Read Persian number words
+
+```ts
+import { wordsToNumber } from 'farsi-kit/numbers';
+
+wordsToNumber('منفی سه هزار'); // -3000
+wordsToNumber('دوازده هزار و پانصد', { digits: 'fa', addCommas: true }); // '۱۲,۵۰۰'
+wordsToNumber(''); // ''
+wordsToNumber('صفر'); // 0
+```
+
+With the default options, an empty string returns `''`. For a value from a form, check that the result is a finite number before doing arithmetic. Repeated spaces can produce `NaN`, and the parser can skip unknown words.
+
+```ts
+import { wordsToNumber } from 'farsi-kit/numbers';
+
+function parseQuantity(input: string) {
+  const value = wordsToNumber(input);
+  return typeof value === 'number' && Number.isFinite(value) ? value : undefined;
+}
+
+parseQuantity('دو هزار'); // 2000
+parseQuantity('دو  هزار'); // undefined
+parseQuantity(''); // undefined
+```
+
+Use `digits: 'fa'`, `digits: 'ar'` or `addCommas: true` to get formatted text. The optional `fuzzy` setting uses `fastest-levenshtein` to match misspelled words.
+
+### Rials and tomans
+
+By default, the parser interprets amounts below 1,000 as spoken shorthand and multiplies them by 1,000. **Use `formal: true` for literal amounts** such as invoice values. Currency conversion happens after this step.
+
+```ts
+import { moneyWordsToNumber, rialsWordsToNumber, tomansWordsToNumber } from 'farsi-kit/numbers';
+
+moneyWordsToNumber('صد تومن'); // 100000
+moneyWordsToNumber('صد تومان', { formal: true }); // 100
+moneyWordsToNumber('صد تومان', { formal: true, to: 'rial' }); // 1000
+rialsWordsToNumber('پنج هزار', { formal: true, to: 'toman' }); // 500
+tomansWordsToNumber('دوازده هزار و پانصد', { formal: true, to: 'rial' }); // 125000
+```
+
+`moneyWordsToNumber` detects the currency from the text unless you supply `from`. The two currency-specific functions set the source unit for you. Omit `to` to keep that unit.
+
+## Types and license
+
+Import `DigitsConverter` from `farsi-kit/digits`. The numbers subpath exports `NumberToWordsOptions`, `WordsToNumberOptions` and `MoneyWordsToNumberOptions`. All four types are also available from the package root.
+
+Farsi Kit adapts the digit and number utilities from Persian Tools under the MIT license.
+[GitHub](https://github.com/farsi-kit/javascript) · [License](https://github.com/farsi-kit/javascript/blob/main/LICENSE) · [Credits](https://github.com/farsi-kit/javascript/blob/main/NOTICE.md)
