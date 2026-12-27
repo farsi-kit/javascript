@@ -47,4 +47,5 @@ it('keeps the signatures of the validators and parsers', () => {
   expectTypeOf(api.verifyIranianLegalId).returns.toEqualTypeOf<boolean | undefined>();
   expectTypeOf(api.getBankNameFromCardNumber).returns.toEqualTypeOf<string | null | undefined>();
   expectTypeOf(api.moneyWordsToNumber).returns.toEqualTypeOf<number>();
+  expectTypeOf(api.timeAgo).parameters.toEqualTypeOf<[string?, Date?, string?]>();
 });

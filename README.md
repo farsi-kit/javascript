@@ -22,7 +22,7 @@ const display = digitsEnToFa(addCommas(amount)); // '۱۲,۵۰۰'
 const words = numberToWords(amount); // 'دوازده هزار و پانصد'
 ```
 
-All 67 utilities are available as named imports from `farsi-kit`. The subpaths expose the same functions by category.
+All 72 utilities are available as named imports from `farsi-kit`. The subpaths expose the same functions by category.
 
 | Import path                       | Use it for                                                                   |
 | --------------------------------- | ---------------------------------------------------------------------------- |
@@ -32,6 +32,7 @@ All 67 utilities are available as named imports from `farsi-kit`. The subpaths e
 | [`farsi-kit/phone`](#phone)       | Check Iranian mobile numbers and look up their original operator prefixes    |
 | [`farsi-kit/banking`](#banking)   | Format card input, identify banks and check card, Sheba and bill data        |
 | [`farsi-kit/identity`](#identity) | Check national ID format, check digits and issuing locations                 |
+| [`farsi-kit/time`](#time)         | Standardize Jalali date strings and display relative times                   |
 
 ## Digits
 
@@ -201,6 +202,20 @@ verifyIranianNationalId('1234567890'); // false
 ```
 
 For legal entities, check for exactly eleven ASCII digits before calling `verifyIranianLegalId`. The function checks only the first eleven characters. These local checks do not establish that an ID was issued.
+
+## Time
+
+Standardize a localized date string before checking its format. The format check only checks the shape of the text. It cannot tell whether a date exists in the calendar.
+
+```ts
+import { checkFormatDateTime, standardizeFaDateTime } from 'farsi-kit/time';
+
+const stamp = standardizeFaDateTime('۱۴۰۲/۶/۳, ۲:۷:۹'); // '1402/06/03 02:07:09'
+checkFormatDateTime(stamp); // true
+checkFormatDateTime('1402/06/03'); // false
+```
+
+Use `getTimeNow` for a localized timestamp, `timeAgo` for elapsed time and `remainingTime` for a countdown.
 
 ## Types and license
 

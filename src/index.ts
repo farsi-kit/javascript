@@ -149,3 +149,10 @@ export {
   toPersianChars,
   urlFix,
 } from './text/index.js';
+export {
+  checkFormatDateTime,
+  getTimeNow,
+  remainingTime,
+  standardizeFaDateTime,
+  timeAgo,
+} from './time/index.js';

@@ -1,7 +1,7 @@
 {
   "name": "farsi-kit",
-  "version": "0.6.0",
-  "description": "Typed utilities for Persian text, digits, numbers, Iranian mobile numbers, banking and national IDs.",
+  "version": "0.7.0",
+  "description": "Typed utilities for Persian text, digits, numbers, Jalali dates, Iranian mobile numbers, banking and national IDs.",
   "keywords": [
     "persian",
     "farsi",
@@ -20,7 +20,9 @@
     "bank-card",
     "sheba",
     "iban",
-    "national-id"
+    "national-id",
+    "jalali",
+    "relative-time"
   ],
   "homepage": "https://farsi-kit-docs.vercel.app",
   "bugs": {
@@ -65,6 +67,10 @@
     "./identity": {
       "types": "./dist/identity/index.d.ts",
       "import": "./dist/identity/index.js"
+    },
+    "./time": {
+      "types": "./dist/time/index.d.ts",
+      "import": "./dist/time/index.js"
     }
   },
   "scripts": {

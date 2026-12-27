@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0
+
+- Standardize Jalali date strings and display relative times with `farsi-kit/time`.
+
 ## 0.6.0
 
 - Check national ID format, check digits and issuing locations with `farsi-kit/identity`.

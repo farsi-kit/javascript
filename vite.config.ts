@@ -29,6 +29,7 @@ export default defineConfig({
         'src/phone/index.ts',
         'src/banking/index.ts',
         'src/identity/index.ts',
+        'src/time/index.ts',
       ],
       formats: ['es'],
     },
