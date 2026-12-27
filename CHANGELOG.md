@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0
+
+- Check national ID format, check digits and issuing locations with `farsi-kit/identity`.
+
 ## 0.5.0
 
 - Format card input, identify banks and check card, Sheba and bill data with `farsi-kit/banking`.

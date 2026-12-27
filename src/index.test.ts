@@ -5,7 +5,7 @@ const names = Object.keys(api).sort() as (keyof typeof api)[];
 // biome-ignore lint/performance/noDynamicNamespaceImportAccess: This test covers the entire public API.
 const isUtility = (name: keyof typeof api) => typeof api[name] === 'function';
 
-it('exports 59 named utilities and no default object', () => {
+it('exports 67 named utilities and no default object', () => {
   expect(names.filter(isUtility)).toEqual([
     'Bill',
     'addCommas',
@@ -17,6 +17,9 @@ it('exports 59 named utilities and no default object', () => {
     'cardDigits',
     'cleanCardNumber',
     'cleanText',
+    'createIranianNationalId',
+    'createIranianNationalIdDetailed',
+    'createIranianRoundNationalId',
     'createSlug',
     'digitsArToEn',
     'digitsArToFa',
@@ -29,6 +32,7 @@ it('exports 59 named utilities and no default object', () => {
     'getBankNameFromCardNumber',
     'getOptimalChunkConfig',
     'getPhoneNumberPrefix',
+    'getPlaceByIranNationalId',
     'getShebaInfo',
     'getTextComplexity',
     'getTextKeywords',
@@ -44,6 +48,7 @@ it('exports 59 named utilities and no default object', () => {
     'isPhoneNumberValid',
     'isShebaValid',
     'isValidCardNumberFormat',
+    'isValidNationalIdFormat',
     'moneyWordsToNumber',
     'normalizeText',
     'numberToWords',
@@ -64,12 +69,15 @@ it('exports 59 named utilities and no default object', () => {
     'toPersianChars',
     'tomansWordsToNumber',
     'urlFix',
+    'validateNationalIdChecksum',
     'verifyCardNumber',
+    'verifyIranianLegalId',
+    'verifyIranianNationalId',
     'wordsToNumber',
   ]);
 });
 
-it('exports 24 constants', () => {
+it('exports 26 constants', () => {
   expect(names.filter((name) => !isUtility(name))).toEqual([
     'TRIM_REGEX',
     'acceptableKeywords',
@@ -91,9 +99,11 @@ it('exports 24 constants', () => {
     'faShortVowels',
     'faText',
     'fuzzyCardNumberRegex',
+    'invalidNationalIdSequences',
     'maskedDigitPattern',
     'performanceThresholds',
     'shebaPattern',
     'shebaPatternCode',
+    'validNationalIdPrefixes',
   ]);
 });

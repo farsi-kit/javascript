@@ -70,6 +70,24 @@ export {
   faNums,
 } from './digits/index.js';
 export {
+  createIranianNationalId,
+  createIranianNationalIdDetailed,
+  createIranianRoundNationalId,
+  getPlaceByIranNationalId,
+  type INationalId,
+  type IPlaceByNationalId,
+  type IProvince,
+  invalidNationalIdSequences,
+  isValidNationalIdFormat,
+  type NationalIdGenerationOptions,
+  type NationalIdGenerationResult,
+  type VerifyIranianNationalIdOptions,
+  validateNationalIdChecksum,
+  validNationalIdPrefixes,
+  verifyIranianLegalId,
+  verifyIranianNationalId,
+} from './identity/index.js';
+export {
   addCommas,
   addOrdinalSuffix,
   type MoneyWordsToNumberOptions,

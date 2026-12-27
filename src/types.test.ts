@@ -43,6 +43,8 @@ it('keeps the signatures of the validators and parsers', () => {
   expectTypeOf(api.digitsEnToAr).toEqualTypeOf<DigitsConverter<number | string>>();
   expectTypeOf(api.digitsFaToAr).toEqualTypeOf<DigitsConverter>();
   expectTypeOf(api.isFarsi).toEqualTypeOf<typeof api.isPersian>();
+  expectTypeOf(api.verifyIranianNationalId).returns.toEqualTypeOf<boolean>();
+  expectTypeOf(api.verifyIranianLegalId).returns.toEqualTypeOf<boolean | undefined>();
   expectTypeOf(api.getBankNameFromCardNumber).returns.toEqualTypeOf<string | null | undefined>();
   expectTypeOf(api.moneyWordsToNumber).returns.toEqualTypeOf<number>();
 });

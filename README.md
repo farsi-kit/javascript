@@ -22,15 +22,16 @@ const display = digitsEnToFa(addCommas(amount)); // '۱۲,۵۰۰'
 const words = numberToWords(amount); // 'دوازده هزار و پانصد'
 ```
 
-All 59 utilities are available as named imports from `farsi-kit`. The subpaths expose the same functions by category.
+All 67 utilities are available as named imports from `farsi-kit`. The subpaths expose the same functions by category.
 
-| Import path                     | Use it for                                                                   |
-| ------------------------------- | ---------------------------------------------------------------------------- |
-| [`farsi-kit/digits`](#digits)   | Seven converters for Persian, Arabic-Indic and Latin digits                  |
-| [`farsi-kit/numbers`](#numbers) | Nine utilities for separators, number words, ordinals and currency           |
-| [`farsi-kit/text`](#text)       | Normalize letters, handle half-spaces, create slugs and analyze Persian text |
-| [`farsi-kit/phone`](#phone)     | Check Iranian mobile numbers and look up their original operator prefixes    |
-| [`farsi-kit/banking`](#banking) | Format card input, identify banks and check card, Sheba and bill data        |
+| Import path                       | Use it for                                                                   |
+| --------------------------------- | ---------------------------------------------------------------------------- |
+| [`farsi-kit/digits`](#digits)     | Seven converters for Persian, Arabic-Indic and Latin digits                  |
+| [`farsi-kit/numbers`](#numbers)   | Nine utilities for separators, number words, ordinals and currency           |
+| [`farsi-kit/text`](#text)         | Normalize letters, handle half-spaces, create slugs and analyze Persian text |
+| [`farsi-kit/phone`](#phone)       | Check Iranian mobile numbers and look up their original operator prefixes    |
+| [`farsi-kit/banking`](#banking)   | Format card input, identify banks and check card, Sheba and bill data        |
+| [`farsi-kit/identity`](#identity) | Check national ID format, check digits and issuing locations                 |
 
 ## Digits
 
@@ -187,6 +188,19 @@ verifyCardNumber(prefix) === true; // false
 A partial number can suggest an issuer before a full number is available. The display catalog and the validator's historical allowlist differ. A checksum cannot confirm ownership or account status.
 
 For Iranian IBANs, use `isShebaValid` and `getShebaInfo`. This module also includes `Bill` and the `extractCardNumber` helpers. Keep real payment details out of logs.
+
+## Identity
+
+A national ID can have the correct length and still fail its checksum. Keep it as a string so leading zeros survive.
+
+```ts
+import { isValidNationalIdFormat, verifyIranianNationalId } from 'farsi-kit/identity';
+
+isValidNationalIdFormat('1234567890'); // true
+verifyIranianNationalId('1234567890'); // false
+```
+
+For legal entities, check for exactly eleven ASCII digits before calling `verifyIranianLegalId`. The function checks only the first eleven characters. These local checks do not establish that an ID was issued.
 
 ## Types and license
 
