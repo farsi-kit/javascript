@@ -1,7 +1,7 @@
 {
   "name": "farsi-kit",
-  "version": "0.4.0",
-  "description": "Typed Persian text, digit, number and Iranian mobile utilities for JavaScript and TypeScript.",
+  "version": "0.5.0",
+  "description": "JavaScript and TypeScript utilities for Persian text, digits, numbers, Iranian mobile numbers, cards, Sheba and bills.",
   "keywords": [
     "persian",
     "farsi",
@@ -16,7 +16,10 @@
     "persian-text",
     "half-space",
     "slugify",
-    "iranian-phone-number"
+    "iranian-phone-number",
+    "bank-card",
+    "sheba",
+    "iban"
   ],
   "homepage": "https://farsi-kit-docs.vercel.app",
   "bugs": {
@@ -53,6 +56,10 @@
     "./phone": {
       "types": "./dist/phone/index.d.ts",
       "import": "./dist/phone/index.js"
+    },
+    "./banking": {
+      "types": "./dist/banking/index.d.ts",
+      "import": "./dist/banking/index.js"
     }
   },
   "scripts": {

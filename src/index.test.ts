@@ -5,13 +5,17 @@ const names = Object.keys(api).sort() as (keyof typeof api)[];
 // biome-ignore lint/performance/noDynamicNamespaceImportAccess: This test covers the entire public API.
 const isUtility = (name: keyof typeof api) => typeof api[name] === 'function';
 
-it('exports 41 named utilities and no default object', () => {
+it('exports 59 named utilities and no default object', () => {
   expect(names.filter(isUtility)).toEqual([
+    'Bill',
     'addCommas',
     'addOrdinalSuffix',
     'analyzeText',
     'autoArabicToPersian',
     'autoConvertDigitsToEN',
+    'bankTitle',
+    'cardDigits',
+    'cleanCardNumber',
     'cleanText',
     'createSlug',
     'digitsArToEn',
@@ -20,7 +24,12 @@ it('exports 41 named utilities and no default object', () => {
     'digitsEnToFa',
     'digitsFaToAr',
     'digitsFaToEn',
+    'extractCardNumber',
+    'extractContext',
+    'getBankNameFromCardNumber',
+    'getOptimalChunkConfig',
     'getPhoneNumberPrefix',
+    'getShebaInfo',
     'getTextComplexity',
     'getTextKeywords',
     'getTextSentiment',
@@ -33,31 +42,45 @@ it('exports 41 named utilities and no default object', () => {
     'isFarsi',
     'isPersian',
     'isPhoneNumberValid',
+    'isShebaValid',
+    'isValidCardNumberFormat',
     'moneyWordsToNumber',
     'normalizeText',
     'numberToWords',
     'phoneNumberDetail',
     'phoneNumberNormalizer',
+    'quickCardNumberCheck',
     'removeCommas',
+    'removeDuplicateCardNumbers',
     'removeOrdinalSuffix',
+    'resolveCardBank',
     'rialsWordsToNumber',
+    'shouldUseFuzzyMatching',
     'slugify',
     'slugifySimple',
     'slugifyWithNumbers',
+    'sortCardNumbersByPosition',
+    'splitTextIntoChunks',
     'toPersianChars',
     'tomansWordsToNumber',
     'urlFix',
+    'verifyCardNumber',
     'wordsToNumber',
   ]);
 });
 
-it('exports 14 constants', () => {
+it('exports 24 constants', () => {
   expect(names.filter((name) => !isUtility(name))).toEqual([
     'TRIM_REGEX',
+    'acceptableKeywords',
     'arDigitsRegex',
     'arNums',
+    'billTypes',
+    'cardNumberRegex',
+    'defaultFuzzyConfig',
     'enDigitsRegex',
     'enNums',
+    'exactCardNumberRegex',
     'faAlphabet',
     'faComplexText',
     'faDigitsRegex',
@@ -67,5 +90,10 @@ it('exports 14 constants', () => {
     'faOthers',
     'faShortVowels',
     'faText',
+    'fuzzyCardNumberRegex',
+    'maskedDigitPattern',
+    'performanceThresholds',
+    'shebaPattern',
+    'shebaPatternCode',
   ]);
 });

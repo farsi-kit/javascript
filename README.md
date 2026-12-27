@@ -22,7 +22,7 @@ const display = digitsEnToFa(addCommas(amount)); // '۱۲,۵۰۰'
 const words = numberToWords(amount); // 'دوازده هزار و پانصد'
 ```
 
-All 41 utilities are available as named imports from `farsi-kit`. The subpaths expose the same functions by category.
+All 59 utilities are available as named imports from `farsi-kit`. The subpaths expose the same functions by category.
 
 | Import path                     | Use it for                                                                   |
 | ------------------------------- | ---------------------------------------------------------------------------- |
@@ -30,6 +30,7 @@ All 41 utilities are available as named imports from `farsi-kit`. The subpaths e
 | [`farsi-kit/numbers`](#numbers) | Nine utilities for separators, number words, ordinals and currency           |
 | [`farsi-kit/text`](#text)       | Normalize letters, handle half-spaces, create slugs and analyze Persian text |
 | [`farsi-kit/phone`](#phone)     | Check Iranian mobile numbers and look up their original operator prefixes    |
+| [`farsi-kit/banking`](#banking) | Format card input, identify banks and check card, Sheba and bill data        |
 
 ## Digits
 
@@ -170,9 +171,26 @@ phoneNumberDetail(mobile)?.operator; // 'همراه اول'
 
 `phoneNumberNormalizer('09', '+98')` throws. Validate first or handle the exception in your application's `catch` block. The prefix identifies the original allocation. A ported number may use another carrier.
 
+## Banking
+
+For a card form, normalize partial input before trying an issuer lookup. An eight-digit prefix takes priority over a six-digit match.
+
+```ts
+import { bankTitle, cardDigits, resolveCardBank, verifyCardNumber } from 'farsi-kit/banking';
+
+const prefix = cardDigits('۶۲١۹-۸۶ ۱۸'); // '62198618'
+const bank = resolveCardBank(prefix);
+const title = bank ? bankTitle(bank, 'fa') : ''; // 'بلوبانک'
+verifyCardNumber(prefix) === true; // false
+```
+
+A partial number can suggest an issuer before a full number is available. The display catalog and the validator's historical allowlist differ. A checksum cannot confirm ownership or account status.
+
+For Iranian IBANs, use `isShebaValid` and `getShebaInfo`. This module also includes `Bill` and the `extractCardNumber` helpers. Keep real payment details out of logs.
+
 ## Types and license
 
 Import `DigitsConverter` from `farsi-kit/digits`. The numbers subpath exports `NumberToWordsOptions`, `WordsToNumberOptions` and `MoneyWordsToNumberOptions`. All four types are also available from the package root.
 
-Farsi Kit adapts utilities from Persian Tools under the MIT license.
+Farsi Kit adapts utilities from Persian Tools under the MIT license. The card input and issuer display helpers come from [Muchat](https://mu.chat).
 [GitHub](https://github.com/farsi-kit/javascript) · [License](https://github.com/farsi-kit/javascript/blob/main/LICENSE) · [Credits](https://github.com/farsi-kit/javascript/blob/main/NOTICE.md)

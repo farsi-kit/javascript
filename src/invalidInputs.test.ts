@@ -41,11 +41,19 @@ describe.each([null, undefined])('missing input %s', (missing) => {
       new Error('phone number is not valid'),
     );
   });
+  it('distinguishes the archived validator from Muchat helpers', () => {
+    expect(invoke('verifyCardNumber', missing)).toBeUndefined();
+    expect(() => invoke('cardDigits', missing)).toThrow(TypeError);
+    expect(() => invoke('resolveCardBank', missing)).toThrow(TypeError);
+    expect(() => invoke('bankTitle', missing, 'fa')).toThrow(TypeError);
+  });
 });
 it('keeps empty strings distinct from missing values', () => {
   expect(kit.digitsEnToFa('')).toBe('');
   expect(kit.numberToWords('')).toBe('صفر');
   expect(kit.numberToWords('1.5')).toBeInstanceOf(TypeError);
+  expect(kit.verifyCardNumber('')).toBeUndefined();
+  expect(kit.resolveCardBank('')).toBeNull();
   expect(() => kit.phoneNumberNormalizer('', '0')).toThrow('phone number is not valid');
 });
 it('does not coerce numeric JS arguments into accepted strings', () => {
@@ -77,6 +85,8 @@ describe.each([
     'autoConvertDigitsToEN',
     'toPersianChars',
     'normalizeText',
+    'cardDigits',
+    'resolveCardBank',
   ] as const)('%s throws TypeError', (name) => {
     expect(() => invoke(name, value)).toThrow(TypeError);
   });
@@ -98,6 +108,10 @@ describe.each([
         new Error('phone number is not valid'),
       );
     }
+  });
+  it('distinguishes missing bank properties from invalid card numbers', () => {
+    for (const locale of ['fa', 'en']) expect(invoke('bankTitle', value, locale)).toBeUndefined();
+    expect(invoke('verifyCardNumber', value)).toBe(false);
   });
 });
 

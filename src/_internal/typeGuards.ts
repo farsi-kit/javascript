@@ -14,6 +14,16 @@ export function isNumber(value: any): value is number {
   return kindOf(value) === 'number';
 }
 
+/** Recognize null and undefined without treating zero as missing. */
+export function isNullish(value: any): value is null | undefined {
+  return value === null || value === undefined;
+}
+
+/** Reproduce the archived truthiness check used for missing card input. */
+export function isTruthy(value: any): boolean {
+  return !isNullish(value) && !!value;
+}
+
 /** Recognize the Error tag, including errors from another realm. */
 export const isError = (input: unknown): input is Error => {
   return kindOf(input) === 'error';

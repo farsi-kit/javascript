@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+
+- Format card input, identify banks and check card, Sheba and bill data with `farsi-kit/banking`.
+
 ## 0.4.0
 
 - Check Iranian mobile numbers and look up their original operator prefixes with `farsi-kit/phone`.
