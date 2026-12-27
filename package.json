@@ -42,9 +42,11 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "vite build && tsc -p tsconfig.build.json",
     "check": "biome check . && tsc --noEmit",
     "format": "biome check --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "hooks": "lefthook install",
     "prepack": "pnpm run build"
   },
@@ -52,7 +54,9 @@
     "@biomejs/biome": "2.6.12",
     "@types/node": "^24.0.0",
     "lefthook": "2.3.3",
-    "typescript": "7.1.2"
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
   },
   "packageManager": "pnpm@11.18.0",
   "repository": {
