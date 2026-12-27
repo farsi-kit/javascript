@@ -14,3 +14,17 @@ export {
   faDigitsRegex,
   faNums,
 } from './digits/index.js';
+export {
+  addCommas,
+  addOrdinalSuffix,
+  type MoneyWordsToNumberOptions,
+  moneyWordsToNumber,
+  type NumberToWordsOptions,
+  numberToWords,
+  removeCommas,
+  removeOrdinalSuffix,
+  rialsWordsToNumber,
+  tomansWordsToNumber,
+  type WordsToNumberOptions,
+  wordsToNumber,
+} from './numbers/index.js';

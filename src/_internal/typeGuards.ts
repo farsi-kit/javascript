@@ -13,3 +13,8 @@ export function isString(value: any): value is string {
 export function isNumber(value: any): value is number {
   return kindOf(value) === 'number';
 }
+
+/** Recognize the Error tag, including errors from another realm. */
+export const isError = (input: unknown): input is Error => {
+  return kindOf(input) === 'error';
+};

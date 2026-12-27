@@ -22,6 +22,23 @@ describe.each([null, undefined])('missing input %s', (missing) => {
   it('preserves the missing value only in automatic digit conversion', () => {
     expect(invoke('autoConvertDigitsToEN', missing)).toBe(missing);
   });
+  it('formats missing input as an empty string', () => {
+    expect(invoke('addCommas', missing)).toBe('');
+  });
+  it('returns an error value for spelling numbers', () => {
+    const result = invoke('numberToWords', missing);
+    expect(result).toBeInstanceOf(TypeError);
+    expect(result).toMatchObject({
+      name: 'KitTypeError',
+      subject: 'numberToWords',
+      message: 'Input must be a number or string',
+    });
+  });
+});
+it('keeps empty strings distinct from missing values', () => {
+  expect(kit.digitsEnToFa('')).toBe('');
+  expect(kit.numberToWords('')).toBe('صفر');
+  expect(kit.numberToWords('1.5')).toBeInstanceOf(TypeError);
 });
 it('does not coerce numeric JS arguments into accepted strings', () => {
   for (const name of ['autoConvertDigitsToEN', 'digitsArToFa', 'digitsFaToEn'] as const)
@@ -41,4 +58,13 @@ describe.each([
       expect(() => invoke(name, value)).toThrow(TypeError);
     },
   );
+  it('distinguishes a returned error from a blank formatted number', () => {
+    expect(invoke('addCommas', value)).toBe('');
+    const error = invoke('numberToWords', value);
+    expect(error).toBeInstanceOf(TypeError);
+    expect(error).toMatchObject({
+      subject: 'numberToWords',
+      message: 'Input must be a number or string',
+    });
+  });
 });

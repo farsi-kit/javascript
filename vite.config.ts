@@ -4,11 +4,12 @@ export default defineConfig({
   publicDir: false,
   build: {
     lib: {
-      entry: ['src/index.ts', 'src/digits/index.ts'],
+      entry: ['src/index.ts', 'src/digits/index.ts', 'src/numbers/index.ts'],
       formats: ['es'],
     },
     minify: false,
     rolldownOptions: {
+      external: ['fastest-levenshtein'],
       output: {
         preserveModules: true,
         preserveModulesRoot: 'src',
