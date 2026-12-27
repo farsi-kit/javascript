@@ -1,42 +1,67 @@
 import { expect, it } from 'vitest';
 import * as api from './index.js';
 
-it('exposes only named exports at the package root', () => {
-  expect(Object.keys(api)).not.toContain('default');
-});
-
 const names = Object.keys(api).sort() as (keyof typeof api)[];
 // biome-ignore lint/performance/noDynamicNamespaceImportAccess: This test covers the entire public API.
 const isUtility = (name: keyof typeof api) => typeof api[name] === 'function';
 
-it('exports 16 named digit and number utilities', () => {
+it('exports 37 named utilities and no default object', () => {
   expect(names.filter(isUtility)).toEqual([
     'addCommas',
     'addOrdinalSuffix',
+    'analyzeText',
+    'autoArabicToPersian',
     'autoConvertDigitsToEN',
+    'cleanText',
+    'createSlug',
     'digitsArToEn',
     'digitsArToFa',
     'digitsEnToAr',
     'digitsEnToFa',
     'digitsFaToAr',
     'digitsFaToEn',
+    'getTextComplexity',
+    'getTextKeywords',
+    'getTextSentiment',
+    'getTextSummary',
+    'halfSpace',
+    'hasArabic',
+    'hasFarsi',
+    'hasPersian',
+    'isArabic',
+    'isFarsi',
+    'isPersian',
     'moneyWordsToNumber',
+    'normalizeText',
     'numberToWords',
     'removeCommas',
     'removeOrdinalSuffix',
     'rialsWordsToNumber',
+    'slugify',
+    'slugifySimple',
+    'slugifyWithNumbers',
+    'toPersianChars',
     'tomansWordsToNumber',
+    'urlFix',
     'wordsToNumber',
   ]);
 });
 
-it('exports six digit constants', () => {
+it('exports 14 constants', () => {
   expect(names.filter((name) => !isUtility(name))).toEqual([
+    'TRIM_REGEX',
     'arDigitsRegex',
     'arNums',
     'enDigitsRegex',
     'enNums',
+    'faAlphabet',
+    'faComplexText',
     'faDigitsRegex',
+    'faMixedWithArabic',
+    'faNumber',
     'faNums',
+    'faOthers',
+    'faShortVowels',
+    'faText',
   ]);
 });

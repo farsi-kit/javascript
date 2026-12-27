@@ -1,6 +1,6 @@
 # Farsi Kit
 
-Format numbers for Persian readers, spell amounts in Persian, and convert digits typed on different keyboards. Farsi Kit ships as ES modules with TypeScript declarations.
+Farsi Kit helps you build Persian-language interfaces in JavaScript and TypeScript. It ships as ES modules with TypeScript declarations.
 
 ## Install
 
@@ -22,26 +22,27 @@ const display = digitsEnToFa(addCommas(amount)); // '۱۲,۵۰۰'
 const words = numberToWords(amount); // 'دوازده هزار و پانصد'
 ```
 
-All 16 functions are available as named imports from `farsi-kit`. The two subpaths expose the same functions by category.
+All 37 utilities are available as named imports from `farsi-kit`. The subpaths expose the same functions by category.
 
-| Import path | Use it for |
-| --- | --- |
-| [`farsi-kit/digits`](#digits) | Seven converters for Persian, Arabic-Indic and Latin digits |
-| [`farsi-kit/numbers`](#numbers) | Nine utilities for separators, number words, ordinals and currency |
+| Import path                     | Use it for                                                                   |
+| ------------------------------- | ---------------------------------------------------------------------------- |
+| [`farsi-kit/digits`](#digits)   | Seven converters for Persian, Arabic-Indic and Latin digits                  |
+| [`farsi-kit/numbers`](#numbers) | Nine utilities for separators, number words, ordinals and currency           |
+| [`farsi-kit/text`](#text)       | Normalize letters, handle half-spaces, create slugs and analyze Persian text |
 
 ## Digits
 
 A directional converter changes only the digits of its source alphabet. For example, `digitsFaToEn` leaves the Arabic-Indic digit `٥` intact. Use `autoConvertDigitsToEN` when a field may contain both Persian and Arabic-Indic digits.
 
-| Function | Input | Output | What changes |
-| --- | --- | --- | --- |
-| `digitsEnToFa` | `'004-56'` | `'۰۰۴-۵۶'` | Latin to Persian |
-| `digitsEnToAr` | `456` | `'٤٥٦'` | Latin to Arabic-Indic |
-| `digitsFaToEn` | `'۴٥6'` | `'4٥6'` | Persian to Latin |
-| `digitsFaToAr` | `'۴۵۶'` | `'٤٥٦'` | Persian to Arabic-Indic |
-| `digitsArToEn` | `'٤٥٦'` | `'456'` | Arabic-Indic to Latin |
-| `digitsArToFa` | `'٤٥٦'` | `'۴۵۶'` | Arabic-Indic to Persian |
-| `autoConvertDigitsToEN` | `'۴٥6'` | `'456'` | Both digit sets to Latin |
+| Function                | Input      | Output     | What changes             |
+| ----------------------- | ---------- | ---------- | ------------------------ |
+| `digitsEnToFa`          | `'004-56'` | `'۰۰۴-۵۶'` | Latin to Persian         |
+| `digitsEnToAr`          | `456`      | `'٤٥٦'`    | Latin to Arabic-Indic    |
+| `digitsFaToEn`          | `'۴٥6'`    | `'4٥6'`    | Persian to Latin         |
+| `digitsFaToAr`          | `'۴۵۶'`    | `'٤٥٦'`    | Persian to Arabic-Indic  |
+| `digitsArToEn`          | `'٤٥٦'`    | `'456'`    | Arabic-Indic to Latin    |
+| `digitsArToFa`          | `'٤٥٦'`    | `'۴۵۶'`    | Arabic-Indic to Persian  |
+| `autoConvertDigitsToEN` | `'۴٥6'`    | `'456'`    | Both digit sets to Latin |
 
 Pass a string to keep leading zeros in codes and identifiers. The two `digitsEn` functions also accept numbers. The other five take strings.
 
@@ -131,9 +132,24 @@ tomansWordsToNumber('دوازده هزار و پانصد', { formal: true, to: '
 
 `moneyWordsToNumber` detects the currency from the text unless you supply `from`. The two currency-specific functions set the source unit for you. Omit `to` to keep that unit.
 
+## Text
+
+Use `toPersianChars` for display text that should keep its half-spaces. Use `normalizeText` on a copy for search. It removes joiners and diacritics, collapses spaces and converts Latin digits to Persian.
+
+```ts
+import { hasArabic, normalizeText, slugify, toPersianChars } from 'farsi-kit/text';
+
+hasArabic('كتاب'); // true
+toPersianChars('مي‌روم'); // 'می‌روم'
+normalizeText('سلام   دنيا 12'); // 'سلام دنیا ۱۲'
+slugify('سلام دنیا'); // 'سلام-دنیا'
+```
+
+For longer documents, `analyzeText` returns statistics, language detection, keywords and a summary. Import a single helper such as `getTextKeywords` when you only need one result.
+
 ## Types and license
 
 Import `DigitsConverter` from `farsi-kit/digits`. The numbers subpath exports `NumberToWordsOptions`, `WordsToNumberOptions` and `MoneyWordsToNumberOptions`. All four types are also available from the package root.
 
-Farsi Kit adapts the digit and number utilities from Persian Tools under the MIT license.
+Farsi Kit adapts utilities from Persian Tools under the MIT license.
 [GitHub](https://github.com/farsi-kit/javascript) · [License](https://github.com/farsi-kit/javascript/blob/main/LICENSE) · [Credits](https://github.com/farsi-kit/javascript/blob/main/NOTICE.md)

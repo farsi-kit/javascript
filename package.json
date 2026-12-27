@@ -1,7 +1,7 @@
 {
   "name": "farsi-kit",
-  "version": "0.2.0",
-  "description": "Convert Persian, Arabic-Indic and Latin digits, format numbers, spell Persian ordinals, and parse amounts in rials and tomans with JavaScript and TypeScript.",
+  "version": "0.3.0",
+  "description": "Persian text normalization, digit conversion, number spelling and currency parsing for JavaScript and TypeScript.",
   "keywords": [
     "persian",
     "farsi",
@@ -12,7 +12,10 @@
     "ordinal",
     "rial",
     "toman",
-    "typescript"
+    "typescript",
+    "persian-text",
+    "half-space",
+    "slugify"
   ],
   "homepage": "https://farsi-kit-docs.vercel.app",
   "bugs": {
@@ -41,6 +44,10 @@
     "./numbers": {
       "types": "./dist/numbers/index.d.ts",
       "import": "./dist/numbers/index.js"
+    },
+    "./text": {
+      "types": "./dist/text/index.d.ts",
+      "import": "./dist/text/index.js"
     }
   },
   "scripts": {

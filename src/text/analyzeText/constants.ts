@@ -1,0 +1,209 @@
+/** Persian punctuation marks. */
+export const PERSIAN_PUNCTUATION = ['؟', '؛', '،', '«', '»', '٪'];
+
+/** Arabic punctuation marks. */
+export const ARABIC_PUNCTUATION = ['؟', '؛', '،'];
+
+/** ASCII punctuation marks. */
+export const ENGLISH_PUNCTUATION: Set<string> = new Set([
+  '?',
+  ';',
+  ',',
+  '"',
+  "'",
+  '%',
+  '!',
+  '.',
+  ':',
+  '(',
+  ')',
+  '[',
+  ']',
+  '{',
+  '}',
+  '-',
+  '_',
+]);
+
+/** Letters counted as vowels, also used to estimate syllables. */
+export const PERSIAN_VOWELS: ReadonlyArray<string> = ['ا', 'آ', 'ه', 'و', 'ی', 'ع'];
+
+/** Letters counted as consonants. */
+export const PERSIAN_CONSONANTS: Set<string> = new Set([
+  'ب',
+  'پ',
+  'ت',
+  'ث',
+  'ج',
+  'چ',
+  'ح',
+  'خ',
+  'د',
+  'ذ',
+  'ر',
+  'ز',
+  'ژ',
+  'س',
+  'ش',
+  'ص',
+  'ض',
+  'ط',
+  'ظ',
+  'غ',
+  'ف',
+  'ق',
+  'ک',
+  'گ',
+  'ل',
+  'م',
+  'ن',
+]);
+
+/** Diacritics counted separately from letters. */
+export const DIACRITICS: Set<string> = new Set(['ً', 'ٌ', 'ٍ', 'َ', 'ُ', 'ِ', 'ّ', 'ْ']);
+
+/** Letters attributed to Arabic if the vowel and consonant checks do not match first. */
+export const ARABIC_SPECIFIC_CHARS: Set<string> = new Set([
+  'ذ',
+  'ص',
+  'ث',
+  'ق',
+  'ظ',
+  'ط',
+  'ض',
+  'ع',
+  'غ',
+]);
+
+/** Words excluded from the keyword list. */
+export const PERSIAN_STOP_WORDS: Set<string> = new Set([
+  'است',
+  'در',
+  'که',
+  'این',
+  'را',
+  'با',
+  'از',
+  'به',
+  'یک',
+  'آن',
+  'برای',
+  'تا',
+  'کرد',
+  'شد',
+  'می',
+  'هم',
+  'او',
+  'کند',
+  'ما',
+  'او',
+  'آنها',
+  'خود',
+  'بود',
+  'باشد',
+]);
+
+/** Words that suggest a formal register. */
+export const FORMAL_INDICATORS: Set<string> = new Set([
+  'تحلیل',
+  'بررسی',
+  'مطالعه',
+  'پژوهش',
+  'نتیجه',
+  'روش',
+  'اطلاعات',
+  'داده',
+  'سیستم',
+  'فرآیند',
+  'راهکار',
+  'رویکرد',
+  'استراتژی',
+  'پیاده‌سازی',
+  'توسعه',
+  'طراحی',
+  'معماری',
+]);
+
+/** Words that suggest an informal register. */
+export const INFORMAL_INDICATORS: Set<string> = new Set([
+  'سلام',
+  'خداحافظ',
+  'خوبی',
+  'چطوری',
+  'باشه',
+  'مرسی',
+  'ممنون',
+  'عالی',
+  'خفن',
+  'کول',
+  'واو',
+  'چه‌جوری',
+  'هعی',
+  'اوه',
+]);
+
+/** Technical terms. */
+export const TECHNICAL_INDICATORS: Set<string> = new Set([
+  'الگوریتم',
+  'پردازش',
+  'نرم‌افزار',
+  'سخت‌افزار',
+  'برنامه‌نویسی',
+  'پایگاه‌داده',
+  'شبکه',
+  'سرور',
+  'کلاینت',
+  'پروتکل',
+  'API',
+  'فریمورک',
+  'لایبرری',
+  'کامپایلر',
+  'دیباگر',
+]);
+
+/** Words with positive sentiment. */
+export const SENTIMENT_POSITIVE: Set<string> = new Set([
+  'خوب',
+  'عالی',
+  'فوق‌العاده',
+  'بهترین',
+  'مناسب',
+  'مفید',
+  'کارآمد',
+  'موثر',
+  'قابل‌اعتماد',
+  'باکیفیت',
+  'عاشقانه',
+  'شاد',
+  'خوشحال',
+  'راضی',
+  'موفق',
+]);
+
+/** Words with negative sentiment. */
+export const SENTIMENT_NEGATIVE: Set<string> = new Set([
+  'بد',
+  'بدترین',
+  'ضعیف',
+  'نامناسب',
+  'بی‌فایده',
+  'ناکارآمد',
+  'غیرموثر',
+  'غیرقابل‌اعتماد',
+  'بی‌کیفیت',
+  'ناراحت',
+  'غمگین',
+  'عصبانی',
+  'ناراضی',
+  'ناموفق',
+]);
+
+/** Words associated with each emotion. */
+export const EMOTION_INDICATORS = {
+  joy: ['شاد', 'خوشحال', 'خندان', 'سرخوش', 'شادی', 'خوشی'],
+  sadness: ['غمگین', 'ناراحت', 'افسرده', 'دلگیر', 'غم', 'اندوه'],
+  anger: ['عصبانی', 'خشمگین', 'کلافه', 'آزرده', 'خشم', 'عصبانیت'],
+  fear: ['ترسیده', 'هراسان', 'نگران', 'دلواپس', 'ترس', 'نگرانی'],
+  surprise: ['متعجب', 'شگفت‌زده', 'حیرت‌زده', 'تعجب', 'شگفتی'],
+  disgust: ['منزجر', 'بیزار', 'نفرت', 'انزجار', 'بیزاری'],
+};

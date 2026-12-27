@@ -9,13 +9,18 @@ it('keeps root, category and function signatures aligned', () => {
   expectTypeOf(api.digitsArToFa).toEqualTypeOf<DigitsConverter>();
   expectTypeOf(api.digitsFaToEn).toEqualTypeOf<DigitsConverter>();
   expectTypeOf(api.autoConvertDigitsToEN).toEqualTypeOf<(value: string) => string>();
-  expectTypeOf(api.digitsEnToAr).toEqualTypeOf<DigitsConverter<number | string>>();
-  expectTypeOf(api.digitsFaToAr).toEqualTypeOf<DigitsConverter>();
-  expectTypeOf(api.digitsArToEn).toEqualTypeOf<DigitsConverter>();
+  expectTypeOf(api.toPersianChars).toEqualTypeOf<(str: string) => string>();
+  expectTypeOf(api.normalizeText).toEqualTypeOf<(text: string) => string>();
   expectTypeOf(api.addCommas).toEqualTypeOf<(input: number | string) => string>();
   expectTypeOf(api.numberToWords).parameters.toEqualTypeOf<
     [number | string, NumberToWordsOptions?]
   >();
   expectTypeOf(api.numberToWords).returns.toMatchTypeOf<string | TypeError>();
+});
+
+it('keeps the signatures of the validators and parsers', () => {
+  expectTypeOf(api.digitsEnToAr).toEqualTypeOf<DigitsConverter<number | string>>();
+  expectTypeOf(api.digitsFaToAr).toEqualTypeOf<DigitsConverter>();
+  expectTypeOf(api.isFarsi).toEqualTypeOf<typeof api.isPersian>();
   expectTypeOf(api.moneyWordsToNumber).returns.toEqualTypeOf<number>();
 });

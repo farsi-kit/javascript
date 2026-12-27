@@ -1,0 +1,22 @@
+# Changelog
+
+## 0.3.0
+
+- Normalize letters, handle half-spaces, create slugs and analyze Persian text with `farsi-kit/text`.
+
+## 0.2.0
+
+- Added separators, Persian number words, ordinals and rial and toman parsing.
+
+- Corrected the TypeScript return type of `wordsToNumber` for empty and possibly empty strings. With default options, check for `''` before using number methods on a form value. A known non-empty literal still infers `number`.
+- Accepted a variable of type `WordsToNumberOptions` with a `string | number` result when the output format is unknown. Both typing changes preserve the JavaScript behavior.
+
+### Differences from Persian Tools 5.0.0-beta.0
+
+- Repeated calls to `isArabic` and `hasArabic` give consistent results.
+- `wordsToNumber` recognizes spaced hundreds such as «چهار صد» and the magnitude «کوآدریلیون».
+- The package uses `KitTypeError` and the `Kit:` diagnostic prefix.
+
+## 0.1.1
+
+- Added seven converters for Persian, Arabic-Indic and Latin digits.
