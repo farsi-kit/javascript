@@ -39,6 +39,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./digits": {
+      "types": "./dist/digits/index.d.ts",
+      "import": "./dist/digits/index.js"
     }
   },
   "scripts": {

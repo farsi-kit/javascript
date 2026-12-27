@@ -1,0 +1,10 @@
+export { digitsArToEn } from './autoConvertDigitsToEN/digitsArToEn.js';
+export { autoConvertDigitsToEN } from './autoConvertDigitsToEN/index.js';
+export { arDigitsRegex, arNums, enDigitsRegex, faDigitsRegex, faNums } from './constants.js';
+export { digitsArToFa } from './digitsArToFa/index.js';
+export { digitsEnToAr } from './digitsEnToAr/index.js';
+export { digitsEnToFa } from './digitsEnToFa/index.js';
+export { digitsFaToAr } from './digitsFaToAr/index.js';
+export { digitsFaToEn } from './digitsFaToEn/index.js';
+export { enNums } from './enNums.js';
+export type { DigitsConverter } from './types.js';

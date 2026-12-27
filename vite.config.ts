@@ -4,7 +4,7 @@ export default defineConfig({
   publicDir: false,
   build: {
     lib: {
-      entry: ['src/index.ts'],
+      entry: ['src/index.ts', 'src/digits/index.ts'],
       formats: ['es'],
     },
     minify: false,

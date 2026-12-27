@@ -1,1 +1,16 @@
-export {};
+export {
+  arDigitsRegex,
+  arNums,
+  autoConvertDigitsToEN,
+  type DigitsConverter,
+  digitsArToEn,
+  digitsArToFa,
+  digitsEnToAr,
+  digitsEnToFa,
+  digitsFaToAr,
+  digitsFaToEn,
+  enDigitsRegex,
+  enNums,
+  faDigitsRegex,
+  faNums,
+} from './digits/index.js';
