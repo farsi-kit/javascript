@@ -1,7 +1,7 @@
 {
   "name": "farsi-kit",
-  "version": "0.3.0",
-  "description": "Persian text normalization, digit conversion, number spelling and currency parsing for JavaScript and TypeScript.",
+  "version": "0.4.0",
+  "description": "Typed Persian text, digit, number and Iranian mobile utilities for JavaScript and TypeScript.",
   "keywords": [
     "persian",
     "farsi",
@@ -15,7 +15,8 @@
     "typescript",
     "persian-text",
     "half-space",
-    "slugify"
+    "slugify",
+    "iranian-phone-number"
   ],
   "homepage": "https://farsi-kit-docs.vercel.app",
   "bugs": {
@@ -48,6 +49,10 @@
     "./text": {
       "types": "./dist/text/index.d.ts",
       "import": "./dist/text/index.js"
+    },
+    "./phone": {
+      "types": "./dist/phone/index.d.ts",
+      "import": "./dist/phone/index.js"
     }
   },
   "scripts": {

@@ -22,13 +22,14 @@ const display = digitsEnToFa(addCommas(amount)); // '۱۲,۵۰۰'
 const words = numberToWords(amount); // 'دوازده هزار و پانصد'
 ```
 
-All 37 utilities are available as named imports from `farsi-kit`. The subpaths expose the same functions by category.
+All 41 utilities are available as named imports from `farsi-kit`. The subpaths expose the same functions by category.
 
 | Import path                     | Use it for                                                                   |
 | ------------------------------- | ---------------------------------------------------------------------------- |
 | [`farsi-kit/digits`](#digits)   | Seven converters for Persian, Arabic-Indic and Latin digits                  |
 | [`farsi-kit/numbers`](#numbers) | Nine utilities for separators, number words, ordinals and currency           |
 | [`farsi-kit/text`](#text)       | Normalize letters, handle half-spaces, create slugs and analyze Persian text |
+| [`farsi-kit/phone`](#phone)     | Check Iranian mobile numbers and look up their original operator prefixes    |
 
 ## Digits
 
@@ -146,6 +147,28 @@ slugify('سلام دنیا'); // 'سلام-دنیا'
 ```
 
 For longer documents, `analyzeText` returns statistics, language detection, keywords and a summary. Import a single helper such as `getTextKeywords` when you only need one result.
+
+## Phone
+
+Normalize digits before checking a mobile number. Keep the leading zero by storing the input as a string.
+
+```ts
+import { autoConvertDigitsToEN } from 'farsi-kit/digits';
+import {
+  getPhoneNumberPrefix,
+  isPhoneNumberValid,
+  phoneNumberDetail,
+  phoneNumberNormalizer,
+} from 'farsi-kit/phone';
+
+const mobile = autoConvertDigitsToEN('۰۹۱۲-۰۰۰-۰۰۰۰').replace(/[\s-]/g, '');
+getPhoneNumberPrefix(mobile); // '912'
+isPhoneNumberValid(mobile); // true
+phoneNumberNormalizer(mobile, '+98'); // '+989120000000'
+phoneNumberDetail(mobile)?.operator; // 'همراه اول'
+```
+
+`phoneNumberNormalizer('09', '+98')` throws. Validate first or handle the exception in your application's `catch` block. The prefix identifies the original allocation. A ported number may use another carrier.
 
 ## Types and license
 

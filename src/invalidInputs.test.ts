@@ -33,11 +33,20 @@ describe.each([null, undefined])('missing input %s', (missing) => {
       message: 'Input must be a number or string',
     });
   });
+  it('distinguishes all four phone results', () => {
+    expect(invoke('getPhoneNumberPrefix', missing)).toBe('');
+    expect(invoke('isPhoneNumberValid', missing)).toBe(false);
+    expect(invoke('phoneNumberDetail', missing)).toBeNull();
+    expect(() => invoke('phoneNumberNormalizer', missing, '+98')).toThrow(
+      new Error('phone number is not valid'),
+    );
+  });
 });
 it('keeps empty strings distinct from missing values', () => {
   expect(kit.digitsEnToFa('')).toBe('');
   expect(kit.numberToWords('')).toBe('صفر');
   expect(kit.numberToWords('1.5')).toBeInstanceOf(TypeError);
+  expect(() => kit.phoneNumberNormalizer('', '0')).toThrow('phone number is not valid');
 });
 it('does not coerce numeric JS arguments into accepted strings', () => {
   for (const name of [
@@ -46,6 +55,10 @@ it('does not coerce numeric JS arguments into accepted strings', () => {
     'digitsFaToEn',
     'toPersianChars',
     'normalizeText',
+    'getPhoneNumberPrefix',
+    'phoneNumberDetail',
+    'isPhoneNumberValid',
+    'phoneNumberNormalizer',
   ] as const)
     expect(() => invoke(name, 9120000000)).toThrow(TypeError);
   expect(invoke('autoConvertDigitsToEN', 0)).toBe(0);
@@ -76,4 +89,24 @@ describe.each([
       message: 'Input must be a number or string',
     });
   });
+  it('rejects unrecognized phone syntax with the original per-function behavior', () => {
+    expect(invoke('isPhoneNumberValid', value)).toBe(false);
+    expect(invoke('getPhoneNumberPrefix', value)).toBe('');
+    expect(invoke('phoneNumberDetail', value)).toBeNull();
+    for (const token of ['0', '+98']) {
+      expect(() => invoke('phoneNumberNormalizer', value, token)).toThrow(
+        new Error('phone number is not valid'),
+      );
+    }
+  });
+});
+
+it.each([
+  'getPhoneNumberPrefix',
+  'isPhoneNumberValid',
+  'phoneNumberDetail',
+  'phoneNumberNormalizer',
+] as const)('%s throws when an array coerces to a syntactically valid phone number', (name) => {
+  // The format check stringifies the array but prefix extraction calls replace on the original input.
+  expect(() => invoke(name, ['09120000000'], '+98')).toThrow(TypeError);
 });

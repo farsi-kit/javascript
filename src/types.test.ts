@@ -1,10 +1,19 @@
 import { expectTypeOf, it } from 'vitest';
 import type { DigitsConverter as DigitSubpath } from './digits/index.js';
-import type { DigitsConverter, NumberToWordsOptions } from './index.js';
+import type { DigitsConverter, NumberToWordsOptions, OperatorModel } from './index.js';
 import * as api from './index.js';
+import type { OperatorModel as PhoneSubpath } from './phone/index.js';
 
 it('keeps root, category and function signatures aligned', () => {
   expectTypeOf<DigitsConverter>().toEqualTypeOf<DigitSubpath>();
+  expectTypeOf<OperatorModel>().toEqualTypeOf<PhoneSubpath>();
+  expectTypeOf<OperatorModel>().toEqualTypeOf<{
+    base: string;
+    province: string[];
+    operator: string;
+    model?: string;
+    type: ('permanent' | 'credit')[];
+  }>();
   expectTypeOf(api.digitsEnToFa).toEqualTypeOf<DigitsConverter<number | string>>();
   expectTypeOf(api.digitsArToFa).toEqualTypeOf<DigitsConverter>();
   expectTypeOf(api.digitsFaToEn).toEqualTypeOf<DigitsConverter>();
@@ -16,6 +25,12 @@ it('keeps root, category and function signatures aligned', () => {
     [number | string, NumberToWordsOptions?]
   >();
   expectTypeOf(api.numberToWords).returns.toMatchTypeOf<string | TypeError>();
+  expectTypeOf(api.phoneNumberDetail).toEqualTypeOf<(mobile: string) => OperatorModel | null>();
+  expectTypeOf(api.phoneNumberNormalizer).toEqualTypeOf<
+    (mobile: string, token: '0' | '+98') => string
+  >();
+  expectTypeOf(api.getPhoneNumberPrefix).toEqualTypeOf<(mobile: string) => string>();
+  expectTypeOf(api.isPhoneNumberValid).toEqualTypeOf<(mobile: string) => boolean>();
 });
 
 it('keeps the signatures of the validators and parsers', () => {

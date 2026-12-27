@@ -29,6 +29,13 @@ export {
   wordsToNumber,
 } from './numbers/index.js';
 export {
+  getPhoneNumberPrefix,
+  isPhoneNumberValid,
+  type OperatorModel,
+  phoneNumberDetail,
+  phoneNumberNormalizer,
+} from './phone/index.js';
+export {
   analyzeText,
   autoArabicToPersian,
   cleanText,

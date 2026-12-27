@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- Check Iranian mobile numbers and look up their original operator prefixes with `farsi-kit/phone`.
+
 ## 0.3.0
 
 - Normalize letters, handle half-spaces, create slugs and analyze Persian text with `farsi-kit/text`.
