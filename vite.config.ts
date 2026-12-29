@@ -30,6 +30,7 @@ export default defineConfig({
         'src/banking/index.ts',
         'src/identity/index.ts',
         'src/time/index.ts',
+        'src/geography/index.ts',
       ],
       formats: ['es'],
     },

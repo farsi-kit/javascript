@@ -5,7 +5,7 @@ const names = Object.keys(api).sort() as (keyof typeof api)[];
 // biome-ignore lint/performance/noDynamicNamespaceImportAccess: This test covers the entire public API.
 const isUtility = (name: keyof typeof api) => typeof api[name] === 'function';
 
-it('exports 72 named utilities and no default object', () => {
+it('exports 74 named utilities and no default object', () => {
   expect(names.filter(isUtility)).toEqual([
     'Bill',
     'addCommas',
@@ -30,6 +30,8 @@ it('exports 72 named utilities and no default object', () => {
     'digitsFaToEn',
     'extractCardNumber',
     'extractContext',
+    'findCapitalByProvince',
+    'findProvinceFromCoordinate',
     'getBankNameFromCardNumber',
     'getOptimalChunkConfig',
     'getPhoneNumberPrefix',

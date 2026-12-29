@@ -22,17 +22,18 @@ const display = digitsEnToFa(addCommas(amount)); // '۱۲,۵۰۰'
 const words = numberToWords(amount); // 'دوازده هزار و پانصد'
 ```
 
-All 72 utilities are available as named imports from `farsi-kit`. The subpaths expose the same functions by category.
+All 74 utilities are available as named imports from `farsi-kit`. The subpaths expose the same functions by category.
 
-| Import path                       | Use it for                                                                   |
-| --------------------------------- | ---------------------------------------------------------------------------- |
-| [`farsi-kit/digits`](#digits)     | Seven converters for Persian, Arabic-Indic and Latin digits                  |
-| [`farsi-kit/numbers`](#numbers)   | Nine utilities for separators, number words, ordinals and currency           |
-| [`farsi-kit/text`](#text)         | Normalize letters, handle half-spaces, create slugs and analyze Persian text |
-| [`farsi-kit/phone`](#phone)       | Check Iranian mobile numbers and look up their original operator prefixes    |
-| [`farsi-kit/banking`](#banking)   | Format card input, identify banks and check card, Sheba and bill data        |
-| [`farsi-kit/identity`](#identity) | Check national ID format, check digits and issuing locations                 |
-| [`farsi-kit/time`](#time)         | Standardize Jalali date strings and display relative times                   |
+| Import path                         | Use it for                                                                   |
+| ----------------------------------- | ---------------------------------------------------------------------------- |
+| [`farsi-kit/digits`](#digits)       | Seven converters for Persian, Arabic-Indic and Latin digits                  |
+| [`farsi-kit/numbers`](#numbers)     | Nine utilities for separators, number words, ordinals and currency           |
+| [`farsi-kit/text`](#text)           | Normalize letters, handle half-spaces, create slugs and analyze Persian text |
+| [`farsi-kit/phone`](#phone)         | Check Iranian mobile numbers and look up their original operator prefixes    |
+| [`farsi-kit/banking`](#banking)     | Format card input, identify banks and check card, Sheba and bill data        |
+| [`farsi-kit/identity`](#identity)   | Check national ID format, check digits and issuing locations                 |
+| [`farsi-kit/time`](#time)           | Standardize Jalali date strings and display relative times                   |
+| [`farsi-kit/geography`](#geography) | Look up provincial capitals and find the province containing a point         |
 
 ## Digits
 
@@ -216,6 +217,19 @@ checkFormatDateTime('1402/06/03'); // false
 ```
 
 Use `getTimeNow` for a localized timestamp, `timeAgo` for elapsed time and `remainingTime` for a countdown.
+
+## Geography
+
+Pass a province name for a capital lookup. For a coordinate, use decimal degrees and name the latitude and longitude explicitly.
+
+```ts
+import { findCapitalByProvince, findProvinceFromCoordinate } from 'farsi-kit/geography';
+
+findCapitalByProvince('خراسان رضوي'); // 'مشهد'
+findProvinceFromCoordinate({ latitude: 35.6892, longitude: 51.389 }).fa; // 'تهران'
+```
+
+Both functions throw when no match is found. Handle unknown provinces and out-of-bounds coordinates in a `catch` block. Only the coordinate lookup requires the bundled province boundaries.
 
 ## Types and license
 

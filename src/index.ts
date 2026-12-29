@@ -69,6 +69,7 @@ export {
   faDigitsRegex,
   faNums,
 } from './digits/index.js';
+export { findCapitalByProvince, findProvinceFromCoordinate } from './geography/index.js';
 export {
   createIranianNationalId,
   createIranianNationalIdDetailed,

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0
+
+- Look up provincial capitals and find the province containing a point with `farsi-kit/geography`.
+
 ## 0.7.0
 
 - Standardize Jalali date strings and display relative times with `farsi-kit/time`.
@@ -31,7 +35,7 @@
 
 - Repeated calls to `isArabic` and `hasArabic` give consistent results.
 - `wordsToNumber` recognizes spaced hundreds such as «چهار صد» and the magnitude «کوآدریلیون».
-- The package uses `KitTypeError` and the `Kit:` diagnostic prefix.
+- The package uses `KitError`, `KitTypeError` and the `Kit:` diagnostic prefix.
 
 ## 0.1.1
 
