@@ -1,6 +1,12 @@
 # Farsi Kit
 
-Farsi Kit helps you build Persian-language interfaces in JavaScript and TypeScript. It ships as ES modules with TypeScript declarations.
+[![npm version](https://img.shields.io/npm/v/farsi-kit?style=flat&color=cb3837&label=npm)](https://www.npmjs.com/package/farsi-kit)
+[![Check library](https://github.com/farsi-kit/javascript/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/farsi-kit/javascript/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2563eb)](https://github.com/farsi-kit/javascript/blob/main/LICENSE)
+
+Farsi Kit is a JavaScript and TypeScript toolkit for Persian-language apps. Convert digits, spell out prices, normalize text and work with Iranian phone numbers, bank details, IDs and plates. Each ES module ships with TypeScript declarations.
+
+[**مستندات فارسی و محیط آزمایش**](https://farsi-kit-docs.vercel.app/) · [Installation](https://farsi-kit-docs.vercel.app/setup) · [npm](https://www.npmjs.com/package/farsi-kit) · [Changelog](https://github.com/farsi-kit/javascript/blob/main/CHANGELOG.md)
 
 ## Install
 
@@ -24,17 +30,17 @@ const words = numberToWords(amount); // 'دوازده هزار و پانصد'
 
 All 80 utilities are available as named imports from `farsi-kit`. The subpaths expose the same functions by category.
 
-| Import path                         | Use it for                                                                     |
-| ----------------------------------- | ------------------------------------------------------------------------------ |
-| [`farsi-kit/digits`](#digits)       | Seven converters for Persian, Arabic-Indic and Latin digits                    |
-| [`farsi-kit/numbers`](#numbers)     | Nine utilities for separators, number words, ordinals and currency             |
-| [`farsi-kit/text`](#text)           | Normalize letters, handle half-spaces, create slugs and analyze Persian text   |
-| [`farsi-kit/phone`](#phone)         | Check Iranian mobile numbers and look up their original operator prefixes      |
-| [`farsi-kit/banking`](#banking)     | Format card input, identify banks and check card, Sheba and bill data          |
-| [`farsi-kit/identity`](#identity)   | Check national ID format, check digits and issuing locations                   |
-| [`farsi-kit/time`](#time)           | Standardize Jalali date strings and display relative times                     |
-| [`farsi-kit/geography`](#geography) | Look up provincial capitals and find the province containing a point           |
-| [`farsi-kit/vehicle`](#vehicle)     | Parse Iranian car and motorcycle plates and look up their registration details |
+| Import path                         | Use it for                                                                     | راهنما                                                  |
+| ----------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| [`farsi-kit/digits`](#digits)       | Seven converters for Persian, Arabic-Indic and Latin digits                    | [ارقام](https://farsi-kit-docs.vercel.app/digits)       |
+| [`farsi-kit/numbers`](#numbers)     | Nine utilities for separators, number words, ordinals and currency             | [عددها](https://farsi-kit-docs.vercel.app/numbers)      |
+| [`farsi-kit/text`](#text)           | Normalize letters, handle half-spaces, create slugs and analyze Persian text   | [متن](https://farsi-kit-docs.vercel.app/text)           |
+| [`farsi-kit/phone`](#phone)         | Check Iranian mobile numbers and look up their original operator prefixes      | [موبایل](https://farsi-kit-docs.vercel.app/phone)       |
+| [`farsi-kit/banking`](#banking)     | Format card input, identify banks and check card, Sheba and bill data          | [کارت و شبا](https://farsi-kit-docs.vercel.app/banking) |
+| [`farsi-kit/identity`](#identity)   | Check national ID format, check digits and issuing locations                   | [کد ملی](https://farsi-kit-docs.vercel.app/identity)    |
+| [`farsi-kit/time`](#time)           | Standardize Jalali date strings and display relative times                     | [تاریخ و زمان](https://farsi-kit-docs.vercel.app/time)  |
+| [`farsi-kit/geography`](#geography) | Look up provincial capitals and find the province containing a point           | [استان‌ها](https://farsi-kit-docs.vercel.app/geography)  |
+| [`farsi-kit/vehicle`](#vehicle)     | Parse Iranian car and motorcycle plates and look up their registration details | [پلاک](https://farsi-kit-docs.vercel.app/vehicle)        |
 
 ## Digits
 
@@ -249,11 +255,11 @@ An unsupported number of digits can throw. Handle that error before displaying t
 
 ## AI assistants
 
-For usage notes and input edge cases, point your coding assistant to `node_modules/farsi-kit/skills/farsi-kit/SKILL.md`. Installing the package leaves assistant settings unchanged.
+For usage notes and input edge cases, point your coding assistant to `node_modules/farsi-kit/skills/farsi-kit/SKILL.md`. Installing the package leaves assistant settings unchanged. See the [Persian AI guide](https://farsi-kit-docs.vercel.app/agents) or use the [documentation index](https://farsi-kit-docs.vercel.app/llms.txt).
 
 ## Types and license
 
-Import `DigitsConverter` from `farsi-kit/digits`. The numbers subpath exports `NumberToWordsOptions`, `WordsToNumberOptions` and `MoneyWordsToNumberOptions`. All four types are also available from the package root.
+Use `import type` for types such as `DigitsConverter`, `WordsToNumberOptions` and `OperatorModel`. The package root and the corresponding subpaths expose the same types. See the [import guide](https://farsi-kit-docs.vercel.app/setup) for examples.
 
 Farsi Kit adapts utilities from Persian Tools under the MIT license. The card input and issuer display helpers come from [Muchat](https://mu.chat).
 [GitHub](https://github.com/farsi-kit/javascript) · [License](https://github.com/farsi-kit/javascript/blob/main/LICENSE) · [Credits](https://github.com/farsi-kit/javascript/blob/main/NOTICE.md)
