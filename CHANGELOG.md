@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0
+
+- Parse Iranian car and motorcycle plates and look up their registration details with `farsi-kit/vehicle`.
+
 ## 0.8.0
 
 - Look up provincial capitals and find the province containing a point with `farsi-kit/geography`.

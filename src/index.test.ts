@@ -5,7 +5,7 @@ const names = Object.keys(api).sort() as (keyof typeof api)[];
 // biome-ignore lint/performance/noDynamicNamespaceImportAccess: This test covers the entire public API.
 const isUtility = (name: keyof typeof api) => typeof api[name] === 'function';
 
-it('exports 74 named utilities and no default object', () => {
+it('exports 80 named utilities and no default object', () => {
   expect(names.filter(isUtility)).toEqual([
     'Bill',
     'addCommas',
@@ -14,6 +14,7 @@ it('exports 74 named utilities and no default object', () => {
     'autoArabicToPersian',
     'autoConvertDigitsToEN',
     'bankTitle',
+    'carHandler',
     'cardDigits',
     'checkFormatDateTime',
     'cleanCardNumber',
@@ -33,9 +34,12 @@ it('exports 74 named utilities and no default object', () => {
     'findCapitalByProvince',
     'findProvinceFromCoordinate',
     'getBankNameFromCardNumber',
+    'getNumberPlateInfo',
     'getOptimalChunkConfig',
     'getPhoneNumberPrefix',
     'getPlaceByIranNationalId',
+    'getPlateHandler',
+    'getPlateInfo',
     'getShebaInfo',
     'getTextComplexity',
     'getTextKeywords',
@@ -50,10 +54,12 @@ it('exports 74 named utilities and no default object', () => {
     'isFarsi',
     'isPersian',
     'isPhoneNumberValid',
+    'isPlateValid',
     'isShebaValid',
     'isValidCardNumberFormat',
     'isValidNationalIdFormat',
     'moneyWordsToNumber',
+    'motorcycleHandler',
     'normalizeText',
     'numberToWords',
     'phoneNumberDetail',

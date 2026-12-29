@@ -31,6 +31,7 @@ export default defineConfig({
         'src/identity/index.ts',
         'src/time/index.ts',
         'src/geography/index.ts',
+        'src/vehicle/index.ts',
       ],
       formats: ['es'],
     },

@@ -22,18 +22,19 @@ const display = digitsEnToFa(addCommas(amount)); // '۱۲,۵۰۰'
 const words = numberToWords(amount); // 'دوازده هزار و پانصد'
 ```
 
-All 74 utilities are available as named imports from `farsi-kit`. The subpaths expose the same functions by category.
+All 80 utilities are available as named imports from `farsi-kit`. The subpaths expose the same functions by category.
 
-| Import path                         | Use it for                                                                   |
-| ----------------------------------- | ---------------------------------------------------------------------------- |
-| [`farsi-kit/digits`](#digits)       | Seven converters for Persian, Arabic-Indic and Latin digits                  |
-| [`farsi-kit/numbers`](#numbers)     | Nine utilities for separators, number words, ordinals and currency           |
-| [`farsi-kit/text`](#text)           | Normalize letters, handle half-spaces, create slugs and analyze Persian text |
-| [`farsi-kit/phone`](#phone)         | Check Iranian mobile numbers and look up their original operator prefixes    |
-| [`farsi-kit/banking`](#banking)     | Format card input, identify banks and check card, Sheba and bill data        |
-| [`farsi-kit/identity`](#identity)   | Check national ID format, check digits and issuing locations                 |
-| [`farsi-kit/time`](#time)           | Standardize Jalali date strings and display relative times                   |
-| [`farsi-kit/geography`](#geography) | Look up provincial capitals and find the province containing a point         |
+| Import path                         | Use it for                                                                     |
+| ----------------------------------- | ------------------------------------------------------------------------------ |
+| [`farsi-kit/digits`](#digits)       | Seven converters for Persian, Arabic-Indic and Latin digits                    |
+| [`farsi-kit/numbers`](#numbers)     | Nine utilities for separators, number words, ordinals and currency             |
+| [`farsi-kit/text`](#text)           | Normalize letters, handle half-spaces, create slugs and analyze Persian text   |
+| [`farsi-kit/phone`](#phone)         | Check Iranian mobile numbers and look up their original operator prefixes      |
+| [`farsi-kit/banking`](#banking)     | Format card input, identify banks and check card, Sheba and bill data          |
+| [`farsi-kit/identity`](#identity)   | Check national ID format, check digits and issuing locations                   |
+| [`farsi-kit/time`](#time)           | Standardize Jalali date strings and display relative times                     |
+| [`farsi-kit/geography`](#geography) | Look up provincial capitals and find the province containing a point           |
+| [`farsi-kit/vehicle`](#vehicle)     | Parse Iranian car and motorcycle plates and look up their registration details |
 
 ## Digits
 
@@ -230,6 +231,25 @@ findProvinceFromCoordinate({ latitude: 35.6892, longitude: 51.389 }).fa; // 'ت�
 ```
 
 Both functions throw when no match is found. Handle unknown provinces and out-of-bounds coordinates in a `catch` block. Only the coordinate lookup requires the bundled province boundaries.
+
+## Vehicle
+
+Convert the digits to ASCII before parsing a plate. A car plate has seven digits and a letter. A motorcycle plate has eight digits.
+
+```ts
+import { autoConvertDigitsToEN } from 'farsi-kit/digits';
+import { getNumberPlateInfo } from 'farsi-kit/vehicle';
+
+const plate = getNumberPlateInfo(autoConvertDigitsToEN('۱۲ب۱۴۵۴۷'));
+plate.isValid; // true
+plate.info.type; // 'Car'
+```
+
+An unsupported number of digits can throw. Handle that error before displaying the result. For a fully entered plate, inspect `isValid` as well as the parsed details.
+
+## AI assistants
+
+For usage notes and input edge cases, point your coding assistant to `node_modules/farsi-kit/skills/farsi-kit/SKILL.md`. Installing the package leaves assistant settings unchanged.
 
 ## Types and license
 

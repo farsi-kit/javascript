@@ -1,7 +1,7 @@
 {
   "name": "farsi-kit",
-  "version": "0.8.0",
-  "description": "Typed utilities for Persian text, numbers, dates, Iranian phones, banking, national IDs and provincial lookups.",
+  "version": "0.9.0",
+  "description": "Typed utilities for Persian text, digits, numbers and dates, and for Iranian phone numbers, bank data, national IDs, places and vehicle plates.",
   "keywords": [
     "persian",
     "farsi",
@@ -24,7 +24,8 @@
     "jalali",
     "relative-time",
     "iran",
-    "geography"
+    "geography",
+    "license-plate"
   ],
   "homepage": "https://farsi-kit-docs.vercel.app",
   "bugs": {
@@ -37,7 +38,8 @@
   "files": [
     "dist",
     "LICENSE",
-    "NOTICE.md"
+    "NOTICE.md",
+    "skills/farsi-kit/SKILL.md"
   ],
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -77,6 +79,10 @@
     "./geography": {
       "types": "./dist/geography/index.d.ts",
       "import": "./dist/geography/index.js"
+    },
+    "./vehicle": {
+      "types": "./dist/vehicle/index.d.ts",
+      "import": "./dist/vehicle/index.js"
     }
   },
   "scripts": {
@@ -85,6 +91,8 @@
     "format": "biome check --write .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:bundle": "node scripts/check-bundle.mjs",
+    "test:reference": "pnpm build && node scripts/check-reference.mjs",
     "hooks": "lefthook install",
     "prepack": "pnpm run build"
   },

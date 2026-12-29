@@ -157,3 +157,17 @@ export {
   standardizeFaDateTime,
   timeAgo,
 } from './time/index.js';
+export {
+  carHandler,
+  getNumberPlateInfo,
+  getPlateHandler,
+  getPlateInfo,
+  isPlateValid,
+  motorcycleHandler,
+  type PlateApi,
+  type PlateOptions,
+  type PlateResult,
+  type PlateResultApi,
+  type PlateResultApiTypeString,
+  type PlateTypes,
+} from './vehicle/index.js';
